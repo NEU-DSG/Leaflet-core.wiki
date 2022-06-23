@@ -1,0 +1,2 @@
+Location awareness
+pins
