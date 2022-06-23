@@ -1,5 +1,4 @@
-
-* Each art entry is represented as a pin on the map
+Each art entry is represented as a pin on the map. The following list shows the expected behavior/functionality of these pins.
 * When a pin is clicked, there should be a pop-up or an entry on a side panel consisting of more information about the entry. 
 * If the Wikidata entry has a photo, the photo should appear in this pop-up. 
 * It should also either include the entry’s Wikidata fields for Year, Artist, Material, and Location.
