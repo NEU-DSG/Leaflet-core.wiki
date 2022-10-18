@@ -3,6 +3,7 @@ At the moment, the map data comes from a JSON dump of the results of the followi
 select distinct ?work ?workDescription ?workLabel ?coords ?address
 (group_concat(distinct ?workAlias; separator="; ") as ?aliases)
 (sample(?image) AS ?image) 
+(sample(?DRSImageURL) AS ?DRSImageURL)
 (group_concat(distinct (year(?dateInstalled)); separator=" or ") as ?yearInstalled)
 (group_concat(distinct (year(?dateRemoved)); separator=" or ") as ?yearRemoved)
 (group_concat(distinct ?materialLabel; separator="; ") as ?materials)
@@ -29,6 +30,8 @@ where {
   optional{?work wdt:P186 ?material.}
   optional{?work wdt:P180 ?depicts.}
   optional{?work wdt:P547 ?commemorates.}
+  optional{?work wdt:P6500 ?DRSImageURL.
+          FILTER(regex(str(?DRSImageURL), '^https://repository.library.northeastern.edu/'))}
   service wikibase:label {bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". 
                           ?work rdfs:label ?workLabel.
                           ?work schema:description ?workDescription.
